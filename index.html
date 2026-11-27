@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1020">
+  <meta name="description" content="mazafakers.ru переехал. Команда РАСХОД — казанские стритовики — теперь на сайте команда-расход.рф.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://xn----7sbabrd0bqkhhwo0d.xn--p1ai/">
+
+  <!-- Автоматический переход, если JS отключён -->
+  <meta http-equiv="refresh" content="8;url=https://xn----7sbabrd0bqkhhwo0d.xn--p1ai/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="РАСХОД">
+  <meta property="og:title" content="Сайт переехал — РАСХОД">
+  <meta property="og:description" content="mazafakers.ru больше не используется. Новый адрес команды — команда-расход.рф.">
+  <meta property="og:url" content="https://mazafakers.ru/">
+
+  <title>Сайт переехал — РАСХОД</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==== Переменные — те же, что на новом сайте ==== */
+    :root {
+      --bg: #121316; --panel: #1b1d22; --line: #2d3037;
+      --text: #ecece8; --muted: #9a9ea6;
+      --signal: #f5c400; --red: #e5322d; --green: #3ddc84;
+      --head: 'Unbounded', 'Arial Black', sans-serif;
+      --body: 'Inter', Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--bg); color-scheme: dark; }
+    body { background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+    /* ==== Шапка ==== */
+    .site-header {
+      position: sticky; inset: 0 0 auto; z-index: 50; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(20px, 4vw);
+      background: rgba(18,19,22,.85);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      display: flex; align-items: center;
+      font: 800 1.15rem var(--head); text-decoration: none; letter-spacing: .02em;
+    }
+    .logo img { display: block; height: 30px; width: auto; max-width: 62vw; }
+    .header-note {
+      font-size: .78rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ==== Первый экран ==== */
+    .hero {
+      position: relative; min-height: calc(100svh - 64px);
+      display: flex; align-items: center;
+      padding: 60px max(20px, 4vw) 100px;
+      background:
+        linear-gradient(180deg, rgba(18,19,22,.5), var(--bg) 96%),
+        radial-gradient(ellipse 70% 60% at 70% 20%, rgba(245,196,0,.10), transparent 70%);
+    }
+    .hero-inner { max-width: 1160px; width: 100%; margin: 0 auto; }
+    .hero-sub { font-weight: 600; color: var(--signal); margin-bottom: 8px; }
+    .hero h1 { font: 800 clamp(2.6rem, 11vw, 6.5rem) / .95 var(--head); letter-spacing: -.02em; }
+    .hero h1 .accent { color: var(--signal); }
+    .hero-lead { color: var(--muted); max-width: 48ch; margin-top: 22px; font-size: clamp(1rem, 2.2vw, 1.08rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 40px; }
+
+    .btn {
+      display: inline-block; padding: 12px 24px;
+      border: 2px solid var(--text); border-radius: 4px;
+      font: 600 .9rem var(--body); text-decoration: none;
+      transition: background .2s, color .2s, transform .2s, border-color .2s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--text); color: var(--bg); }
+    .btn-solid { background: var(--signal); border-color: var(--signal); color: #111; }
+    .btn-solid:hover { background: #ffd93a; border-color: #ffd93a; color: #111; transform: translateY(-2px); }
+
+    .hero-stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 6vw, 56px); }
+    .hero-stats dt { color: var(--muted); font-size: .85rem; }
+    .hero-stats dd { font: 800 clamp(1.6rem, 5vw, 2.6rem) var(--head); }
+    .hero-stats .dest { font: 800 clamp(.95rem, 3vw, 1.45rem) var(--head); word-break: break-word; }
+    .hero-stats .dest-old { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); }
+
+    .road-line {
+      position: absolute; left: 0; right: 0; bottom: 28px; height: 4px;
+      background: repeating-linear-gradient(90deg, var(--signal) 0 28px, transparent 28px 56px);
+      animation: road 1.2s linear infinite; opacity: .8;
+    }
+    @keyframes road { to { background-position: -56px 0; } }
+
+    /* ==== Секции ==== */
+    .section { padding: clamp(56px, 9vw, 110px) max(20px, 4vw); }
+    .section.alt { background: var(--panel); }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    h2 { font: 800 clamp(1.5rem, 4.5vw, 2.4rem) / 1.15 var(--head); margin-bottom: 32px; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+      padding: 24px; transition: transform .25s, border-color .25s;
+    }
+    .alt .card { background: var(--bg); }
+    .card:hover { transform: translateY(-4px); border-color: var(--signal); }
+    .card h3 { font: 500 1.05rem / 1.3 var(--head); margin-bottom: 10px; }
+    .card p { color: var(--muted); }
+
+    .route-list { display: grid; gap: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .route-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; }
+    .route-row + .route-row { border-top: 1px solid var(--line); }
+    .route-label { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .route-value { font-weight: 600; font-size: .98rem; text-align: right; overflow-wrap: anywhere; }
+    .route-row.old .route-value { color: #7d838c; text-decoration: line-through; text-decoration-color: var(--red); }
+    .route-row.new .route-value { color: var(--signal); }
+
+    .timer {
+      margin-top: 26px; color: var(--muted); font-size: .88rem;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .timer strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .bar { flex: 1 1 180px; max-width: 280px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 100%; background: var(--signal); transform-origin: left center; animation: countdown 8s linear forwards; }
+    @keyframes countdown { to { transform: scaleX(0); } }
+
+    .site-footer {
+      padding: 28px 20px; text-align: center; color: var(--muted);
+      font-size: .88rem; border-top: 1px solid var(--line);
+    }
+    .site-footer a { color: var(--text); text-decoration: none; }
+    .site-footer a:hover { color: var(--signal); }
+
+    @media (max-width: 560px) {
+      .header-note { display: none; }
+      .hero { min-height: auto; padding-top: 48px; padding-bottom: 84px; }
+      .route-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .route-value { text-align: left; }
+      .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .bar > i { transform: scaleX(1); }
+    }
+
+    /* ============================================================
+       НОВОГОДНЯЯ ТЕМА (зимний сезон)
+       Слой поверх обычного дизайна в стиле основного сайта:
+       css/theme_newyear.css + Js/theme_newyear.js с команда-расход.рф.
+       КАК ВЕРНУТЬ ОБЫЧНЫЙ ДИЗАЙН: удалите этот блок <style> целиком
+       и блок <script> с пометкой «Новогодние украшения» внизу файла.
+       ============================================================ */
+    :root { --bg: #0c1020; --panel: #161b30; --line: #2b3354; --muted: #a7adc4; --warm: #ffd98a; }
+    html { background: var(--bg); }
+    body { background: var(--bg); }
+    .site-header { background: rgba(12,16,32,.86); }
+
+    /* фон первого экрана: ночь и тёплый свет */
+    .hero { background: linear-gradient(180deg, rgba(12,16,32,.55), var(--bg) 96%); }
+    .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background:
+        radial-gradient(circle at 78% 24%, rgba(255,179,71,.28) 0, transparent 9%),
+        radial-gradient(circle at 90% 48%, rgba(255,106,61,.24) 0, transparent 11%),
+        radial-gradient(circle at 66% 62%, rgba(255,179,71,.18) 0, transparent 8%),
+        radial-gradient(circle at 84% 76%, rgba(255,106,61,.2) 0, transparent 10%),
+        radial-gradient(120% 60% at 50% 105%, rgba(120,70,35,.35), transparent 60%); }
+    .hero-inner, .hero .road-line { z-index: 1; }
+    .hero-inner { position: relative; }
+    .hero h1 { text-shadow: 0 0 34px rgba(255,190,90,.35); }
+    .hero-stats dd { color: var(--text); }
+    .hero-stats .dest { color: var(--warm); }
+    .hero-sub { color: var(--warm); }
+    .road-line { background: repeating-linear-gradient(90deg, var(--warm) 0 28px, transparent 28px 56px); }
+    .section:not(.alt):not(.hero) { background: radial-gradient(45% 40% at 100% 0%, rgba(255,140,60,.07), transparent), radial-gradient(40% 40% at 0% 100%, rgba(79,168,255,.07), transparent); }
+
+    /* полоска-леденец под заголовками */
+    main h2::after { content: ''; display: block; width: 76px; height: 6px; margin-top: 12px; border-radius: 3px; background: repeating-linear-gradient(135deg, #e5322d 0 8px, #fff4e6 8px 16px); }
+
+    /* снежные шапки на блоках */
+    .card, .route-list { position: relative; }
+    .card::before, .route-list::before {
+        content: ''; position: absolute; z-index: 3; left: 5px; right: 5px; top: -4px; height: 13px; pointer-events: none; opacity: .92;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='13'%3E%3Cpath fill='%23eef3ff' d='M0 4Q8 0 20 3T44 3Q56 0 68 3T96 3Q108 1 120 4V6Q112 8 106 6Q103 13 98 12Q94 12 93 6Q82 5 74 8Q66 10 58 6Q47 5 42 7Q40 11 36 10Q33 10 32 6Q22 5 14 8Q6 9 0 6Z'/%3E%3C/svg%3E") repeat-x left top / 120px 13px; }
+
+    /* тёплое свечение */
+    .card:hover { border-color: var(--warm); box-shadow: 0 10px 30px rgba(255,180,80,.18); }
+    .btn-solid { box-shadow: 0 0 20px rgba(255,196,60,.4); }
+    .logo img { filter: drop-shadow(0 0 8px rgba(255,190,90,.35)); }
+    .bar > i { background: repeating-linear-gradient(135deg, #e5322d 0 10px, #fff4e6 10px 20px); }
+
+    /* гирлянда под шапкой */
+    .nyt-garland { position: absolute; left: 0; right: 0; top: 100%; height: 30px; pointer-events: none; }
+    .nyt-garland svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .nyt-garland path { fill: none; stroke: #4a5c50; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .nyt-garland i { position: absolute; width: 7px; height: 11px; margin-left: -3.5px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c); box-shadow: 0 0 9px 2px var(--c); animation: nyt-blink 2.4s ease-in-out var(--d) infinite; }
+
+    /* лёгкий снег поверх страницы, не мешает нажимать */
+    .nyt-snow { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+    .nyt-snow i { position: absolute; left: var(--x); top: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); animation: nyt-fall var(--t) linear var(--d) infinite; }
+
+    @keyframes nyt-blink { 50% { opacity: .35; } }
+    @keyframes nyt-fall { to { transform: translate3d(var(--dx), calc(100vh + 20px), 0); } }
+    @media (prefers-reduced-motion: reduce) { .nyt-snow { display: none; } .nyt-garland i { animation: none; } }
+    /* ============================================================ */
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="logo" href="#top" aria-label="РАСХОД">
+      <img src="https://xn----7sbabrd0bqkhhwo0d.xn--p1ai/img/index/logo.png" alt="РАСХОД"
+           onerror="this.replaceWith(document.createTextNode('РАСХОД'))">
+    </a>
+    <div class="header-note">Казанские стритовики</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-sub">Казанские стритовики</p>
+        <h1>МЫ <span class="accent">ПЕРЕЕХАЛИ</span></h1>
+        <p class="hero-lead">
+          Старый адрес mazafakers.ru больше не используется. Новости, трассы, лидерборд
+          и состав команды теперь на новом сайте.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="https://xn----7sbabrd0bqkhhwo0d.xn--p1ai/" rel="noopener">Перейти на новый сайт</a>
+          <a class="btn" href="https://xn----7sbabrd0bqkhhwo0d.xn--p1ai/" rel="noopener">Наши трассы</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>Было</dt><dd class="dest-old">mazafakers.ru</dd></div>
+          <div><dt>Стало</dt><dd class="dest">команда-расход.рф</dd></div>
+          <div><dt>Автопереход</dt><dd><strong id="count">8</strong> сек.</dd></div>
+        </dl>
+
+        <div class="timer">
+          <span class="bar" aria-hidden="true"><i id="bar"></i></span>
+          <span>Через несколько секунд вы окажетесь на новом сайте автоматически.</span>
+        </div>
+      </div>
+      <div class="road-line" aria-hidden="true"></div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Новый адрес</h2>
+        <div class="route-list">
+          <div class="route-row old">
+            <span class="route-label">Было</span>
+            <span class="route-value">mazafakers.ru</span>
+          </div>
+          <div class="route-row new">
+            <span class="route-label">Стало</span>
+            <span class="route-value">команда-расход.рф · xn----7sbabrd0bqkhhwo0d.xn--p1ai</span>
+          </div>
+        </div>
+        <p class="timer" style="margin-top:18px">Оба адреса ведут на один и тот же сайт — можно использовать кириллический.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Что вас ждёт</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Трассы</h3>
+            <p>Три спота в Казани — характеристики, повороты и рекорды проезда.</p>
+          </div>
+          <div class="card">
+            <h3>Лидерборд</h3>
+            <p>Время гонщиков вперёд и реверс, с разбивкой по каждому споту.</p>
+          </div>
+          <div class="card">
+            <h3>Команда</h3>
+            <p>Состав РАСХОД, машины и новости о жизни команды вне трассы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025–2026 РАСХОД · Казанские стритовики</span>
+    <br>
+    <span><a href="https://avorer.github.io/VizitkaRofl/" rel="noopener">AvorerInc</a> × <a href="https://t.me/raskhoddd" rel="noopener">РАСХОД</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DESTINATION = 'https://xn----7sbabrd0bqkhhwo0d.xn--p1ai/';
+      var TOTAL = 8;
+      var seconds = TOTAL;
+      var timer = null;
+
+      var counter = document.getElementById('count');
+      var bar = document.getElementById('bar');
+      // meta-обновление продлеваем вместе со счётчиком, чтобы no-JS клиенты
+      // не были уведены раньше, чем закончится видимый обратный отсчёт
+      var meta = document.querySelector('meta[http-equiv="refresh"]');
+
+      function stopRedirect() {
+        if (timer) clearInterval(timer);
+        counter.textContent = '0';
+        if (bar) bar.style.animation = 'none';
+      }
+
+      // Ручной клик по ссылке — не перебиваем автопереходом
+      document.querySelectorAll('a[href="' + DESTINATION + '"]').forEach(function (link) {
+        link.addEventListener('click', stopRedirect);
+      });
+
+      function tick() {
+        seconds -= 1;
+        counter.textContent = seconds > 0 ? seconds : 0;
+        if (meta) meta.setAttribute('content', Math.max(seconds, 0) + ';url=' + DESTINATION);
+        if (seconds <= 0) {
+          stopRedirect();
+          window.location.replace(DESTINATION);
+        }
+      }
+
+      counter.textContent = seconds;
+      timer = setInterval(tick, 1000);
+    })();
+
+    /* ============================================================
+       Новогодние украшения — портировано с Js/theme_newyear.js
+       основного сайта: гирлянда под шапкой и лёгкий снег.
+       Удалите этот блок вместе со <style> «НОВОГОДНЯЯ ТЕМА»,
+       чтобы вернуть обычный дизайн.
+       ============================================================ */
+    (function () {
+      'use strict';
+      var rnd = function (a, b) { return a + Math.random() * (b - a); };
+      var many = function (n, style) {
+        return Array.from({ length: n }, function (_, i) { return '<i style="' + style(i) + '"></i>'; }).join('');
+      };
+      var small = window.innerWidth < 600;
+
+      var header = document.querySelector('.site-header');
+      if (header) {
+        var ARCS = small ? 3 : 7, BULBS = ARCS * (small ? 4 : 6);
+        var colors = ['#ff5148', '#ffc83d', '#48e08a', '#4fa8ff', '#ff7ad9'];
+        var path = 'M0 2';
+        for (var a = 0; a < ARCS; a++) {
+          path += ' Q' + ((a + .5) * 1000 / ARCS) + ' 32 ' + ((a + 1) * 1000 / ARCS) + ' 2';
+        }
+        var bulbs = many(BULBS, function (i) {
+          var p = (i + .5) / BULBS, t = (p * ARCS) % 1;
+          return 'left:' + (p * 100) + '%;top:' + (2 + 60 * t * (1 - t)) + 'px;--c:' + colors[i % 5] + ';--d:-' + ((i % 5) * .48) + 's';
+        });
+        header.insertAdjacentHTML('beforeend',
+          '<div class="nyt-garland" aria-hidden="true"><svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="' + path + '"/></svg>' + bulbs + '</div>');
+      }
+
+      document.body.insertAdjacentHTML('beforeend', '<div class="nyt-snow" aria-hidden="true">' +
+        many(small ? 18 : 36, function () {
+          return '--x:' + rnd(0, 100) + '%;--s:' + rnd(2, 4.5) + 'px;--o:' + rnd(.25, .65) +
+                 ';--dx:' + rnd(-60, 60) + 'px;--t:' + rnd(9, 18) + 's;--d:-' + rnd(0, 18) + 's';
+        }) + '</div>');
+    })();
+  </script>
+</body>
+</html>
